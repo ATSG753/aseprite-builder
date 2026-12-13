@@ -28,9 +28,9 @@ jobs:
         id: aseprite-link
         uses: a1393323447/fetch-release@main
         with:
-            group: aseprite
-            repo: aseprite
-            match: Aseprite-.*?-Source.zip
+          group: aseprite
+          repo: aseprite
+          match: Aseprite-.*?-Source.zip
 
   create-release:
     name: Create Release
@@ -60,11 +60,11 @@ jobs:
       contents: write
     runs-on: ${{ matrix.os }}
     strategy:
-        matrix:
-          # Ubuntu 26.04's static OpenSSL dependencies break bundled libarchive.
-          # Keep the last working Linux baseline until that integration is fixed.
-          os: [ windows-latest]
-        fail-fast: false
+      matrix:
+        # Ubuntu 26.04's static OpenSSL dependencies break bundled libarchive.
+        # Keep the last working Linux baseline until that integration is fixed.
+        os: [windows-latest]
+      fail-fast: false
     steps:
       - name: Install Dependencies
         if: runner.os == 'Linux'
@@ -113,7 +113,7 @@ jobs:
           fi
 
           cmake -S . -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
+            -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=10.9 \
             -DENABLE_TESTS=OFF \
             -DENABLE_I18N_STRINGS=ON \
